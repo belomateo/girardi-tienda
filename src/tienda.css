@@ -1,0 +1,51 @@
+.aviso { background: var(--ciruela); color: #fff; text-align: center; font-size: 13px; padding: 8px 12px; }
+
+.cabecera { position: sticky; top: 0; z-index: 5; background: var(--surf); border-bottom: 1px solid var(--line); padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; }
+.cabecera img { height: 40px; }
+
+.boton { display: inline-block; background: var(--casa); color: #fff; text-align: center; padding: 12px 18px; border-radius: 10px; font-weight: 700; }
+.boton:hover { background: var(--br2); color: #fff; text-decoration: none; }
+.boton.chico { padding: 8px 14px; font-size: 14px; }
+.boton.claro { background: var(--surf); color: var(--casa); box-shadow: inset 0 0 0 2px var(--casa); }
+.boton.claro:hover { background: var(--brs); color: var(--casa); }
+
+.portada { text-align: center; padding: 40px 16px 28px; max-width: 720px; margin: 0 auto; }
+.portada h1 { font-family: var(--fuente-titulo); color: var(--ciruela); font-size: clamp(26px, 6vw, 40px); line-height: 1.15; margin: 0 0 12px; }
+.portada p { color: var(--tx2); font-size: 17px; margin: 0 0 22px; }
+.acciones { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+.beneficios { list-style: none; margin: 0 auto; padding: 0 16px; max-width: 1100px; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.beneficios li { background: var(--surf); border-radius: 14px; box-shadow: var(--sh); padding: 14px; display: flex; flex-direction: column; gap: 2px; text-align: center; }
+.icono { font-size: 26px; color: var(--casa); background: var(--brs); width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; margin: 0 auto 6px; }
+.beneficios small { color: var(--tx2); font-size: 13px; }
+
+.titulo { font-family: var(--fuente-titulo); color: var(--ciruela); font-size: 24px; text-align: center; margin: 0 0 20px; }
+
+.tienda { max-width: 1100px; margin: 0 auto; padding: 40px 16px; scroll-margin-top: 70px; }
+.grilla { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.tarjeta { background: var(--surf); border-radius: 16px; box-shadow: var(--sh); padding: 14px; display: flex; flex-direction: column; }
+.foto { aspect-ratio: 4 / 3; border-radius: 12px; background: var(--brs); width: 100%; object-fit: cover; margin-bottom: 12px; }
+.tarjeta h3 { font-family: var(--fuente-titulo); font-size: 17px; font-weight: 600; margin: 0 0 6px; }
+.cuota { margin: 0; color: var(--tx2); }
+.cuota strong { color: var(--casa); font-size: 21px; }
+.total { margin: 2px 0 14px; color: var(--tx3); font-size: 13px; }
+.tarjeta .boton { margin-top: auto; }
+
+.bloque { max-width: 900px; margin: 0 auto; padding: 24px 16px 40px; }
+.pasos { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.pasos li { background: var(--surf); border-radius: 14px; box-shadow: var(--sh); padding: 18px; text-align: center; }
+.pasos p { color: var(--tx2); margin: 6px 0 0; }
+.numero { display: grid; place-items: center; width: 36px; height: 36px; margin: 0 auto 8px; border-radius: 50%; background: var(--casa); color: #fff; font-weight: 700; }
+
+.preguntas { display: grid; gap: 8px; }
+.preguntas details { background: var(--surf); border-radius: 12px; box-shadow: var(--sh); padding: 14px 16px; }
+.preguntas summary { font-weight: 700; cursor: pointer; }
+.preguntas p { color: var(--tx2); margin: 8px 0 0; }
+
+.pie { text-align: center; padding: 32px 16px 96px; border-top: 1px solid var(--line); background: var(--surf); }
+.pie img { height: 40px; }
+.pie p { color: var(--tx2); }
+
+.flotante { position: fixed; right: 16px; bottom: 16px; z-index: 10; width: 58px; height: 58px; border-radius: 50%; background: #25d366; display: grid; place-items: center; font-size: 30px; color: #fff; box-shadow: var(--shl); }
+.flotante:hover { color: #fff; text-decoration: none; transform: scale(1.05); }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }

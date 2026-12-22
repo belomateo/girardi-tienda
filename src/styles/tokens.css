@@ -1,0 +1,224 @@
+/* Tokens de diseño de Girardi.
+   Portados del mockup original (mockup/index.html, bloque <style> líneas 15-42).
+   Único cambio: el tema vive en <html data-theme> en vez de <body>, así se aplica
+   antes del primer pintado y no hay flash de blanco al recargar. */
+
+:root {
+  /* El par del `color-scheme: dark` de abajo: declarado en los dos lados, el
+     navegador nunca tiene que adivinar con qué paleta pintar un control. */
+  color-scheme: light;
+
+  --bg: #f4f1ec;
+  --surf: #ffffff;
+  --surf2: #f9f7f3;
+  --line: #e6e0d7;
+  --line2: #efeae3;
+  --tx: #261a28;
+  --tx2: #625866;
+  --tx3: #847886;
+
+  --br: #0176c2;
+  --br2: #015d9b;
+  --brs: #e5f0f9;
+  --ok: #12a06a;
+  --oks: #e4f6ef;
+  --wa: #be7b08;
+  --was: #fcf2e0;
+  --da: #d34039;
+  --das: #fbeceb;
+
+  --sh: 0 0 0 1px rgba(55, 33, 56, 0.04), 0 1px 2px rgba(55, 33, 56, 0.06), 0 2px 6px rgba(55, 33, 56, 0.04);
+  --shl: 0 12px 32px rgba(55, 33, 56, 0.12);
+
+  /* Del logo: el azul de la casa y la ciruela de «Productos para el hogar». */
+  --casa: #0176c2;
+  --ciruela: #372138;
+
+  --fuente: 'DM Sans', system-ui, sans-serif;
+  --fuente-titulo: 'Poppins', system-ui, sans-serif;
+}
+
+/* `color-scheme` le dice al navegador que pinte los controles NATIVOS —casillas,
+   radios, desplegables, barras de scroll— con su paleta oscura. Sin esto las
+   casillas del reparto de zonas se dibujaban como cuadrados blancos macizos y
+   se leían como TILDADAS: 165 vacías se veían todas puestas, justo debajo del
+   cartel que dice que 14 zonas no las cubre nadie. La pantalla mentía sobre
+   quién cobra dónde. */
+[data-theme='dark'] {
+  color-scheme: dark;
+  accent-color: var(--br);
+
+  --bg: #120e15;
+  --surf: #1b1620;
+  --surf2: #16121a;
+  --line: #2e2634;
+  --line2: #231d28;
+  --tx: #f2edf3;
+  --tx2: #b3a8b6;
+  --tx3: #85798a;
+
+  --br: #3b9ee0;
+  --br2: #6bb9ee;
+  --brs: #10283d;
+  --ok: #2fc489;
+  --oks: #0e2a21;
+  --wa: #dda33e;
+  --was: #2a2212;
+  --da: #ee7069;
+  --das: #2c1716;
+
+  --sh: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shl: 0 10px 34px rgba(0, 0, 0, 0.5);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fuente);
+  color: var(--tx);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--br);
+  text-decoration: none;
+}
+a:hover {
+  color: var(--br2);
+  text-decoration: underline;
+}
+
+/* Las casillas y los radios quedan afuera a propósito: este bloque es el estilo
+   de un CAMPO DE TEXTO —ancho completo, relleno, borde redondeado— y aplicado a
+   un checkbox lo estiraba a 134px de ancho, partía en tres renglones la etiqueta
+   de al lado y dejaba un hueco de 79px. Pasaba en toda la app. */
+input:not([type='checkbox']):not([type='radio']),
+select,
+textarea {
+  font: inherit;
+  font-size: 13.5px;
+  color: var(--tx);
+  background: var(--surf2);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 9px 11px;
+  outline: none;
+  width: 100%;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--br);
+  box-shadow: 0 0 0 3px var(--brs);
+}
+input::placeholder,
+textarea::placeholder {
+  color: var(--tx3);
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+/* Iconos Material Symbols */
+.ic {
+  font-family: 'Material Symbols Rounded';
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  direction: ltr;
+  -webkit-font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+/* Logos que se intercambian según el tema */
+.lgl {
+  display: block;
+}
+.lgd {
+  display: none;
+}
+[data-theme='dark'] .lgl {
+  display: none;
+}
+[data-theme='dark'] .lgd {
+  display: block;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 8px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* En el celular la barra lateral se esconde y aparece el botón de menú.
+   El vendedor trabaja parado en la puerta de una casa: necesita la pantalla entera. */
+@media (max-width: 860px) {
+  aside.barra {
+    display: none !important;
+  }
+  .menu-movil {
+    display: flex !important;
+  }
+}
+
+@keyframes gslide {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+@keyframes gfade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* La cara de la marca en la entrada: el azul de la casa, con techitos de barrio
+   de fondo. Sólo desde 900px: en el celular el formulario va solo. */
+.login-marca {
+  display: none;
+}
+@media (min-width: 900px) {
+  .login-marca {
+    display: flex;
+    flex-direction: column;
+    width: 44%;
+    max-width: 560px;
+    padding: 48px 52px;
+    color: #fff;
+    background-color: var(--casa);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='44' viewBox='0 0 72 44'%3E%3Cpath d='M6 30 L20 18 L34 30 M42 22 L54 12 L66 22' fill='none' stroke='%23ffffff' stroke-opacity='.07' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+}

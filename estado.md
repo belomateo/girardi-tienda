@@ -1,0 +1,42 @@
+# Estado — Girardi Tienda
+
+## Dónde quedamos (2026-12-18)
+
+Demo andando en local (`npm run dev`), vista en celular: aviso arriba,
+portada, 4 beneficios, 6 productos inventados con foto (`public/productos/`,
+hechas con ChatGPT), «Cómo comprás» en 3 pasos, preguntas frecuentes, pie y
+WhatsApp flotante. Estructura tomada de tiendabuddy.ar, sin urgencias falsas.
+Toda compra va a WhatsApp (número de mentira en `src/productos.ts`).
+Sin base, sin commit, sin repo en GitHub.
+
+**Panel de ventas (CRM), demo visual** en `admin.html` (2026-12-21): bandeja
+tipo WhatsApp Business, chat con respuestas rápidas y ficha del cliente
+(origen/anuncio, zona, producto con stock, cuánto puede pagar, etapa, agente,
+«Pasar a venta»). Todo inventado (`src/admin/datos.ts`), sin login.
+
+Decisiones de Mateo (2026-12-21):
+- WhatsApp por **API oficial de Meta** (contestar al que escribe primero es
+  gratis). Varios agentes en la bandeja.
+- El CRM es **panel aparte por ahora**; después se integra al sistema.
+- El cliente llega por pauta de Meta → web → WhatsApp con un código del
+  anuncio → ficha con origen.
+- Puede vender todo el stock (celulares incluidos). Marcas: el nombre sí,
+  logos sueltos o «oficial» no.
+
+Faltan de Girardi: número de WhatsApp, razón social, CUIT, dirección,
+horario, redes, precio de contado vs. en cuotas (para el CFT), foto real del
+equipo, reseñas reales, y las 7 fotos de portada (prompts en el chat del
+2026-12-20). Para la API: cuenta de Meta Business verificada.
+Publicada como demo en GitHub Pages (repo público belomateo/girardi-tienda, 2026-12-21): todo inventado. El panel real necesita login antes de tener datos reales.
+
+## Mapa de hitos (a definir con criterios antes de codear)
+
+- [ ] **T1 — Esqueleto**: Vite + React + TS con la marca, publicado en Vercel.
+- [ ] **T2 — Catálogo público**: vista de la base sólo con lo que la tienda
+  puede ver, y la grilla de productos.
+- [ ] **T3 — Compra por WhatsApp** con el número real (sin carrito).
+
+## Pendiente
+
+- Número de WhatsApp de Girardi para los pedidos.
+- Crear el repo en GitHub.
