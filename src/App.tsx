@@ -15,7 +15,7 @@ const CONFIANZA = [
   ['door_front', 'Pagás en', 'tu puerta'],
 ];
 
-const CINTA = ['Sin tarjeta', 'Cuotas semanales', 'Comprás por WhatsApp', 'Pagás en tu puerta', 'Te lo llevamos'];
+const CINTA = ['Llevátelo sin tarjeta', 'Cuotas que entran en tu semana', 'Pedilo por WhatsApp', 'Te lo llevamos a casa', 'Pagás en tu puerta'];
 
 const PUNTOS = [
   ['Para 2 plazas', 'Medida estándar, entra en cualquier cama doble.'],
@@ -65,20 +65,20 @@ export function App() {
 
   return (
     <>
-      <div className="anuncio">Comprá por WhatsApp · Cuotas semanales sin tarjeta</div>
+      <div className="anuncio">Llevátelo hoy · Sin tarjeta, en cuotas semanales</div>
 
       <header className="cabecera">
         <a href="#productos" className="cab-ic" aria-label="Ver productos"><Ic n="menu" /></a>
-        <img src="assets/logo-dark.png" alt="Girardi — Productos para el hogar" />
+        <img src="assets/logo-light.png" alt="Girardi — Productos para el hogar" />
         <a href={whatsapp(MENSAJE_GENERAL)} className="cab-ic" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><Ic n="chat" /></a>
       </header>
 
       <section className="portada">
-        <p className="ceja">Girardi Hogar</p>
-        <h1>Todo para tu casa, en cuotas</h1>
-        <p className="bajada">Sin tarjeta y sin banco. Te lo llevamos y lo pagás en tu puerta.</p>
-        <a className="pildora clara" href="#productos">Ver productos</a>
-        <small>Comprás por WhatsApp, en 2 minutos</small>
+        <p className="ceja">Sin tarjeta · Sin banco · Sin vueltas</p>
+        <h1>Equipá tu casa hoy y pagalo de a poco</h1>
+        <p className="bajada">Elegí, escribinos y te lo llevamos. Pagás una cuota chica por semana, en tu puerta.</p>
+        <a className="pildora clara" href="#productos">Quiero ver los productos</a>
+        <small>Lo pedís por WhatsApp en 2 minutos</small>
         <img src="productos/colchon.jpg" alt="Colchón de 2 plazas" />
       </section>
 
@@ -128,7 +128,7 @@ export function App() {
 
       <section id="categorias" className="seccion">
         <h2 className="grande">Comprá por categoría</h2>
-        <p className="bajada-sec">Todo lo que necesitás para tu casa, en cuotas.</p>
+        <p className="bajada-sec">Elegí por ambiente y llevate todo en cuotas.</p>
         <div className="categorias">
           {CATEGORIAS.map(([c, foto]) => (
             <button key={c} className="categoria" onClick={() => elegir(c)}>
@@ -146,7 +146,7 @@ export function App() {
           <span className="chip"><strong>12</strong> cuotas de {plata(valorCuota(PRODUCTOS[0]!))}</span>
         </div>
         <p className="ceja oscura">El más pedido</p>
-        <h2 className="grande ciruela">El colchón que cambia tus noches.</h2>
+        <h2 className="grande ciruela">Dormí como merecés, desde la primera noche.</h2>
         <ol className="puntos">
           {PUNTOS.map(([t, d], i) => (
             <li key={t}>
@@ -156,13 +156,13 @@ export function App() {
           ))}
         </ol>
         <a className="pildora oscura" href={whatsapp(mensajeCompra(PRODUCTOS[0]!, REF))} target="_blank" rel="noopener noreferrer" onClick={comprar(PRODUCTOS[0]!)}>
-          Comprar el colchón →
+          Quiero este colchón →
         </a>
       </section>
 
       <section className="banda">
-        <h2 className="grande">Todo para tu casa, en un solo lugar</h2>
-        <p>Del dormitorio a la cocina, en cuotas que entran en tu semana.</p>
+        <h2 className="grande">Renová tu casa sin esperar a juntar la plata</h2>
+        <p>Cuotas semanales que entran en tu bolsillo. Elegí por dónde empezar:</p>
         <div className="chips">
           {CATEGORIAS.map(([c]) => (
             <button key={c} onClick={() => elegir(c)}>{c}</button>
@@ -171,7 +171,7 @@ export function App() {
       </section>
 
       <section className="seccion">
-        <h2 className="grande">¿Cómo comprás?</h2>
+        <h2 className="grande">Tenerlo es así de fácil</h2>
         <ol className="pasos">
           {PASOS.map(([t, d], i) => (
             <li key={t}><span>{i + 1}</span><strong>{t}</strong><p>{d}</p></li>
@@ -187,7 +187,7 @@ export function App() {
           puerta, en cuotas semanales y sin tarjeta.
         </p>
         <p>Nuestra idea siempre fue la misma: <strong>que equipar tu casa sea posible para todos.</strong></p>
-        <a className="pildora oscura" href={whatsapp(MENSAJE_GENERAL)} target="_blank" rel="noopener noreferrer">Hablá con nosotros →</a>
+        <a className="pildora oscura" href={whatsapp(MENSAJE_GENERAL)} target="_blank" rel="noopener noreferrer">Quiero comprar →</a>
       </section>
 
       <section className="seccion">
@@ -205,14 +205,14 @@ export function App() {
       </section>
 
       <section className="cierre">
-        <h2 className="grande">Tu casa nueva empieza acá.</h2>
-        <p>Elegí lo que necesitás y pagalo de a poco, en tu puerta.</p>
-        <a className="pildora clara" href="#productos">Ver productos →</a>
+        <h2 className="grande">¿Qué le falta a tu casa?</h2>
+        <p>Pedilo hoy por WhatsApp y empezá a disfrutarlo. Lo pagás de a poco, en tu puerta.</p>
+        <a className="pildora clara" href="#productos">Elegir mi producto →</a>
       </section>
 
       <footer className="pie">
         <div className="marca">
-          <img src="assets/logo-dark.png" alt="Girardi — Productos para el hogar" />
+          <img src="assets/logo-light.png" alt="Girardi — Productos para el hogar" />
           <a href={whatsapp(MENSAJE_GENERAL)} target="_blank" rel="noopener noreferrer"><Ic n="chat" /> Escribinos por WhatsApp</a>
         </div>
         <div className="col">
@@ -239,14 +239,20 @@ export function App() {
 
       {DEMO && (
         <section className="demo-final">
-          <p className="ceja">Demo · Lo que hay por detrás</p>
-          <h2 className="grande">Así lo gestiona Girardi.</h2>
+          <p className="ceja">Demo · El sistema de ventas</p>
+          <h2 className="grande">Cada consulta, convertida en venta.</h2>
           <p>
-            Esto que viste es la tienda, tal como la ve el cliente. Cada «Comprar por WhatsApp» llega al sistema de
-            Girardi: la bandeja de mensajes, la ficha del cliente, los pedidos y el stock.
+            Esto es lo que ve tu cliente. Del otro lado, cada «Comprar por WhatsApp» cae en un solo panel: sabés de
+            qué anuncio vino, qué quiere y cuánto puede pagar, y lo llevás hasta la venta.
           </p>
-          <a className="pildora clara" href="admin.html">Ver el sistema de Girardi →</a>
+          <a className="pildora clara" href="admin.html">Ver cómo se vende →</a>
         </section>
+      )}
+
+      {DEMO && (
+        <a className="ver-sistema" href="admin.html">
+          <Ic n="dashboard" /> Ver el sistema de ventas
+        </a>
       )}
 
       <a className="flotante" href={whatsapp(MENSAJE_GENERAL)} target="_blank" rel="noopener noreferrer" aria-label="Hablar por WhatsApp">
