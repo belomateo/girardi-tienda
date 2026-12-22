@@ -1,4 +1,4 @@
-import { PRODUCTOS, plata } from '../productos';
+import { PRODUCTOS, plata, valorCuota } from '../productos';
 import { ENTREGAS, ETAPAS, STOCK, type Chat, type Entrega } from './datos';
 
 export type Vista = 'Inicio' | 'Bandeja' | 'Interesados' | 'Pedidos' | 'Stock' | 'Agentes' | 'Métricas';
@@ -108,7 +108,7 @@ export function Pedidos({ chats, irAlChat, cambiarChat }: Props) {
                 <td className="suave">#{1000 + c.id}</td>
                 <td><strong>{c.nombre}</strong></td>
                 <td>{c.producto}</td>
-                <td>{c.cuotas} × {plata(Math.ceil(c.precio / c.cuotas))}</td>
+                <td>{c.cuotas} × {plata(valorCuota(c))}</td>
                 <td>{c.zona}</td>
                 <td>{c.agente}</td>
                 <td>

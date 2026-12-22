@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { leerConsultas } from '../demo';
 import { plata, valorCuota } from '../productos';
-import { AGENTES, CHATS, ETAPAS, STOCK, cuotasPara, type Chat, type Etapa } from './datos';
+import { AGENTES, CHATS, ETAPAS, STOCK, chatDeConsulta, cuotasPara, type Chat, type Etapa } from './datos';
 import { Agentes, Inicio, Interesados, Metricas, Pedidos, Stock, type Vista } from './Vistas';
 
 const MENU: [string, Vista][] = [
@@ -25,9 +26,21 @@ const iniciales = (n: string) => n.split(' ').map((p) => p[0]).slice(0, 2).join(
 const ultimo = (c: Chat) => c.mensajes[c.mensajes.length - 1]!;
 
 export function Panel() {
-  const [chats, setChats] = useState(CHATS);
-  const [abierto, setAbierto] = useState(1);
-  const [vista, setVista] = useState<Vista>('Inicio');
+  // Las consultas que llegaron desde la tienda van arriba de todo, como en WhatsApp.
+  const [chats, setChats] = useState(() => [...leerConsultas().reverse().map(chatDeConsulta), ...CHATS]);
+  const [abierto, setAbierto] = useState(() => chats[0]!.id);
+  const [vista, setVista] = useState<Vista>(location.hash === '#bandeja' ? 'Bandeja' : 'Inicio');
+
+  // Si la tienda está abierta en otra pestaña, lo nuevo aparece sin recargar.
+  useEffect(() => {
+    const alLlegar = () =>
+      setChats((cs) => {
+        const nuevos = leerConsultas().filter((c) => !cs.some((x) => x.id === c.id)).map(chatDeConsulta);
+        return [...nuevos.reverse(), ...cs];
+      });
+    window.addEventListener('storage', alLlegar);
+    return () => window.removeEventListener('storage', alLlegar);
+  }, []);
   const cambiarChat = (id: number, cambios: Partial<Chat>) =>
     setChats((cs) => cs.map((c) => (c.id === id ? { ...c, ...cambios } : c)));
   const irAlChat = (id: number) => {
@@ -40,7 +53,7 @@ export function Panel() {
   return (
     <div className={vista === 'Bandeja' ? 'panel' : 'panel ancho'}>
       <nav className="riel">
-        <img src="assets/icono-192.png" alt="Girardi" />
+        <a href="./" title="Ver la tienda"><img src="assets/icono-192.png" alt="Girardi" /></a>
         {MENU.map(([icono, nombre]) => (
           <button key={nombre} className={nombre === vista ? 'activo' : ''} title={nombre} onClick={() => setVista(nombre)}>
             <span className="ic">{icono}</span>
@@ -95,7 +108,7 @@ function Bandeja({ chats, setChats, abierto, setAbierto }: PropsBandeja) {
   };
 
   const stock = STOCK[chat.producto] ?? 0;
-  const cuota = valorCuota({ id: 0, nombre: '', foto: '', precio: chat.precio, cuotas: chat.cuotas });
+  const cuota = valorCuota(chat);
   const alcanza = chat.puedePagar >= cuota;
 
   return (

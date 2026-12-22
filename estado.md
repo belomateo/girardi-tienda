@@ -27,7 +27,7 @@ Faltan de Girardi: número de WhatsApp, razón social, CUIT, dirección,
 horario, redes, precio de contado vs. en cuotas (para el CFT), foto real del
 equipo, reseñas reales, y las 7 fotos de portada (prompts en el chat del
 2026-12-20). Para la API: cuenta de Meta Business verificada.
-Publicada como demo en GitHub Pages (repo público belomateo/girardi-tienda, 2026-12-21): todo inventado. El panel real necesita login antes de tener datos reales.
+Publicada como demo en GitHub Pages (repo público belomateo/girardi-tienda): tienda calcada de Buddy + panel, conectados (2026-12-22): «Comprar» en la tienda deja la consulta en el navegador y aparece en la bandeja con el anuncio de origen (?utm_campaign). Todo inventado; el panel real necesita login antes de tener datos reales.
 
 ## Mapa de hitos (a definir con criterios antes de codear)
 

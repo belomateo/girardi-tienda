@@ -1,3 +1,4 @@
+import type { Consulta } from '../demo';
 // shortcut: todo inventado para la demo visual; después sale de Supabase y de la API de WhatsApp.
 export type Etapa = 'Nuevo' | 'Negociando' | 'Vendido' | 'Perdido';
 export type Entrega = 'Para entregar' | 'En camino' | 'Entregado';
@@ -113,3 +114,14 @@ export const CHATS: Chat[] = [
 
 // En cuántas cuotas semanales entra el precio si el cliente sólo puede pagar `porSemana`.
 export const cuotasPara = (precio: number, porSemana: number) => Math.ceil(precio / Math.max(1, porSemana));
+
+// Una consulta que mandó la tienda (demo) pasa a ser un chat nuevo en la bandeja.
+export function chatDeConsulta(c: Consulta): Chat {
+  return {
+    id: c.id, nombre: `Cliente web #${c.id - 1000}`, telefono: '+54 9 11 5555-9' + String(c.id).slice(-3),
+    zona: 'A confirmar', origen: c.ref ? 'Anuncio de Meta' : 'Página web', anuncio: c.ref ?? undefined,
+    producto: c.producto, precio: c.precio, cuotas: c.cuotas, puedePagar: Math.ceil(c.precio / c.cuotas),
+    etapa: 'Nuevo', agente: 'Sin asignar', sinLeer: 1,
+    mensajes: [{ de: 'cliente', texto: c.texto, hora: c.hora }],
+  };
+}
