@@ -7,11 +7,11 @@ portada, 4 beneficios, 6 productos inventados con foto (`public/productos/`,
 hechas con ChatGPT), «Cómo comprás» en 3 pasos, preguntas frecuentes, pie y
 WhatsApp flotante. Estructura tomada de tiendabuddy.ar, sin urgencias falsas.
 Toda compra va a WhatsApp (número de mentira en `src/productos.ts`).
-Sin base, sin commit, sin repo en GitHub.
+Sin base todavía; repo público en GitHub con demo en Pages.
 
 **Simulación realista** (2026-12-22, `src/admin/simulacion.ts`): entran 4 consultas solas (a los 12 s y cada 35 s) con aviso, sonido y contador en la pestaña; bienvenida automática (fuera de horario cambia); el cliente lee, escribe y contesta según lo que se le pregunta; tildes gris → azul; mensajes con foto y audio; ventana de 24 h de Meta: pasada, sólo plantillas (Seguimiento, Entrega, Cobro).
 
-**Orden de la demo** (2026-12-22): primero la web, sin barra de demo arriba; al final, después del pie, la franja azul «Así lo gestiona Girardi» con el botón al sistema (`admin.html`), más un botón fijo abajo a la izquierda «Ver el sistema de ventas» que se ve siempre. Colores pastel (lila en vez de ciruela en los bloques grandes y en el menú del panel, celeste en lo de la demo) y textos más vendedores, sin prometer descuentos que Girardi no dio.
+**Orden de la demo** (2026-12-22): primero la web, sin barra de demo arriba; al final, después del pie, la franja celeste «Cada consulta, convertida en venta» con el botón al sistema (`admin.html`), más un botón fijo abajo a la izquierda «Ver el sistema de ventas» que se ve siempre. Colores pastel (lila en vez de ciruela en los bloques grandes y en el menú del panel, celeste en lo de la demo) y textos más vendedores, sin prometer descuentos que Girardi no dio.
 
 **Responsive** (2026-12-22): primero el celular. Panel en el celular como WhatsApp (lista → chat → ficha con flecha para volver), menú abajo, tablas como tarjetas, tablero de interesados deslizable.
 
