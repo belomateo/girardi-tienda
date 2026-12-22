@@ -11,6 +11,8 @@ Sin base, sin commit, sin repo en GitHub.
 
 **Simulación realista** (2026-12-22, `src/admin/simulacion.ts`): entran 4 consultas solas (a los 12 s y cada 35 s) con aviso, sonido y contador en la pestaña; bienvenida automática (fuera de horario cambia); el cliente lee, escribe y contesta según lo que se le pregunta; tildes gris → azul; mensajes con foto y audio; ventana de 24 h de Meta: pasada, sólo plantillas (Seguimiento, Entrega, Cobro).
 
+**Orden de la demo** (2026-12-22): primero la web, sin barra de demo arriba; al final, después del pie, la franja azul «Así lo gestiona Girardi» con el botón al sistema (`admin.html`).
+
 **Responsive** (2026-12-22): primero el celular. Panel en el celular como WhatsApp (lista → chat → ficha con flecha para volver), menú abajo, tablas como tarjetas, tablero de interesados deslizable.
 
 **Ficha del cliente** (2026-12-22): a la derecha del chat, pestañas Datos (editables: DNI, dirección, zona, día de cobro, etiquetas), Compras (del sistema de cobranza: cuotas pagadas, atrasadas, cuánto debe; arriba «Buen pagador / Atrasado / Cliente nuevo») y Notas internas.

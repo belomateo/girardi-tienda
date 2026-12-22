@@ -65,11 +65,6 @@ export function App() {
 
   return (
     <>
-      {DEMO && (
-        <div className="demo">
-          Estás viendo la demo · <a href="admin.html">Ver el panel de Girardi →</a>
-        </div>
-      )}
       <div className="anuncio">Comprá por WhatsApp · Cuotas semanales sin tarjeta</div>
 
       <header className="cabecera">
@@ -241,6 +236,18 @@ export function App() {
         </div>
         <small>© {ANIO} Girardi — Productos para el hogar. Todos los derechos reservados.</small>
       </footer>
+
+      {DEMO && (
+        <section className="demo-final">
+          <p className="ceja">Demo · Lo que hay por detrás</p>
+          <h2 className="grande">Así lo gestiona Girardi.</h2>
+          <p>
+            Esto que viste es la tienda, tal como la ve el cliente. Cada «Comprar por WhatsApp» llega al sistema de
+            Girardi: la bandeja de mensajes, la ficha del cliente, los pedidos y el stock.
+          </p>
+          <a className="pildora clara" href="admin.html">Ver el sistema de Girardi →</a>
+        </section>
+      )}
 
       <a className="flotante" href={whatsapp(MENSAJE_GENERAL)} target="_blank" rel="noopener noreferrer" aria-label="Hablar por WhatsApp">
         <Ic n="chat" />
