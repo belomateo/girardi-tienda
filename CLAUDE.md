@@ -55,6 +55,10 @@ La tienda es **pública**: cualquiera la abre sin usuario. Por eso:
   seguir: **https://www.tiendabuddy.ar/** (estructura, orden de secciones,
   tarjetas de producto, banners). Tiene que quedar **muy parecida**, con la
   marca de Girardi.
+- **Primero el celular, siempre** (Mateo, 2026-12-22): la tienda y el panel se
+  diseñan para el celular y después se acomodan a la compu. En el celular el
+  panel va como WhatsApp: lista → chat → ficha, y el menú abajo. Nada de
+  tablas que obliguen a deslizar de costado: en el celular son tarjetas.
 - **Nada de emojis** en la interfaz: íconos lisos (Material Symbols) o logos
   oficiales.
 - Fotos de calidad, todas con el mismo estilo (fondo crema `#f4f1ec`, luz de

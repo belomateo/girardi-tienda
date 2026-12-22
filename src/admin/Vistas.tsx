@@ -105,13 +105,13 @@ export function Pedidos({ chats, irAlChat, cambiarChat }: Props) {
           <tbody>
             {ventas.map((c) => (
               <tr key={c.id}>
-                <td className="suave">#{1000 + c.id}</td>
-                <td><strong>{c.nombre}</strong></td>
-                <td>{c.producto}</td>
-                <td>{c.cuotas} × {plata(valorCuota(c))}</td>
-                <td>{c.zona}</td>
-                <td>{c.agente}</td>
-                <td>
+                <td data-label="N°" className="suave">#{1000 + c.id}</td>
+                <td data-label="Cliente"><strong>{c.nombre}</strong></td>
+                <td data-label="Producto">{c.producto}</td>
+                <td data-label="Plan">{c.cuotas} × {plata(valorCuota(c))}</td>
+                <td data-label="Zona">{c.zona}</td>
+                <td data-label="Agente">{c.agente}</td>
+                <td data-label="Entrega">
                   <select value={c.entrega} onChange={(e) => cambiarChat(c.id, { entrega: e.target.value as Entrega })}>
                     {ENTREGAS.map((e) => <option key={e}>{e}</option>)}
                   </select>
@@ -142,12 +142,12 @@ export function Stock({ chats }: Props) {
               return (
                 <tr key={p.id}>
                   <td><img className="miniatura" src={`productos/${p.foto}.jpg`} alt="" /></td>
-                  <td><strong>{p.nombre}</strong></td>
-                  <td>{plata(p.precio)}</td>
-                  <td>{p.cuotas} cuotas</td>
-                  <td><span className={hay === 0 ? 'stock sin' : hay < 5 ? 'stock poco' : 'stock'}>{hay === 0 ? 'Sin stock' : hay}</span></td>
-                  <td>{abiertos(deEste).length}</td>
-                  <td>{vendidos(deEste).length}</td>
+                  <td data-label="Producto"><strong>{p.nombre}</strong></td>
+                  <td data-label="Precio">{plata(p.precio)}</td>
+                  <td data-label="Plan en la web">{p.cuotas} cuotas</td>
+                  <td data-label="En depósito"><span className={hay === 0 ? 'stock sin' : hay < 5 ? 'stock poco' : 'stock'}>{hay === 0 ? 'Sin stock' : hay}</span></td>
+                  <td data-label="Interesados">{abiertos(deEste).length}</td>
+                  <td data-label="Vendidos">{vendidos(deEste).length}</td>
                 </tr>
               );
             })}

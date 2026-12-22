@@ -84,6 +84,8 @@ function Bandeja({ chats, setChats, abierto, setAbierto }: PropsBandeja) {
   const [filtro, setFiltro] = useState<(typeof FILTROS)[number]>('Todos');
   const [busca, setBusca] = useState('');
   const [texto, setTexto] = useState('');
+  // En el celular se ve un panel por vez, como en WhatsApp: la lista, el chat o la ficha.
+  const [paso, setPaso] = useState<'lista' | 'chat' | 'ficha'>(location.hash === '#bandeja' ? 'chat' : 'lista');
 
   const chat = chats.find((c) => c.id === abierto)!;
   const cambiar = (cambios: Partial<Chat>) =>
@@ -97,6 +99,7 @@ function Bandeja({ chats, setChats, abierto, setAbierto }: PropsBandeja) {
 
   const abrir = (id: number) => {
     setAbierto(id);
+    setPaso('chat');
     setChats((cs) => cs.map((c) => (c.id === id ? { ...c, sinLeer: 0 } : c)));
   };
 
@@ -108,7 +111,7 @@ function Bandeja({ chats, setChats, abierto, setAbierto }: PropsBandeja) {
   };
 
   return (
-    <>
+    <div className={`bandeja paso-${paso}`}>
       <section className="lista">
         <header>
           <h1>Chats</h1>
@@ -154,14 +157,16 @@ function Bandeja({ chats, setChats, abierto, setAbierto }: PropsBandeja) {
 
       <section className="conversacion">
         <header>
+          <button className="volver" aria-label="Volver a los chats" onClick={() => setPaso('lista')}><span className="ic">arrow_back</span></button>
           <span className="avatar">{iniciales(chat.nombre)}</span>
-          <div>
+          <button className="quien" onClick={() => setPaso('ficha')} title="Ver la ficha">
             <strong>{chat.nombre}</strong>
             <small>{chat.telefono}</small>
-          </div>
+          </button>
           <span className="atiende">
             <span className="ic">support_agent</span> {chat.agente}
           </span>
+          <button className="ver-ficha" aria-label="Ver la ficha" onClick={() => setPaso('ficha')}><span className="ic">badge</span></button>
         </header>
         <div className="mensajes">
           <span className="fecha">HOY</span>
@@ -187,7 +192,7 @@ function Bandeja({ chats, setChats, abierto, setAbierto }: PropsBandeja) {
         </form>
       </section>
 
-      <Ficha key={chat.id} chat={chat} cambiar={cambiar} />
-    </>
+      <Ficha key={chat.id} chat={chat} cambiar={cambiar} volver={() => setPaso('chat')} />
+    </div>
   );
 }

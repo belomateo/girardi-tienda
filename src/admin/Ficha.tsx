@@ -6,7 +6,7 @@ const PESTANAS = ['Datos', 'Compras', 'Notas'] as const;
 const iniciales = (n: string) => n.split(' ').map((p) => p[0]).slice(0, 2).join('');
 
 // La ficha del cliente, a la derecha del chat.
-export function Ficha({ chat, cambiar }: { chat: Chat; cambiar: (c: Partial<Chat>) => void }) {
+export function Ficha({ chat, cambiar, volver }: { chat: Chat; cambiar: (c: Partial<Chat>) => void; volver: () => void }) {
   const [pestana, setPestana] = useState<(typeof PESTANAS)[number]>('Datos');
   const [nota, setNota] = useState('');
   const [etiqueta, setEtiqueta] = useState('');
@@ -33,6 +33,7 @@ export function Ficha({ chat, cambiar }: { chat: Chat; cambiar: (c: Partial<Chat
 
   return (
     <aside className="ficha">
+      <button className="volver" onClick={volver}><span className="ic">arrow_back</span> Volver al chat</button>
       <div className="cabeza">
         <span className="avatar grande">{iniciales(chat.nombre)}</span>
         <strong>{chat.nombre}</strong>
