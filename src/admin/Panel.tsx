@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { leerConsultas } from '../demo';
-import { plata, valorCuota } from '../productos';
-import { AGENTES, CHATS, ETAPAS, STOCK, chatDeConsulta, cuotasPara, type Chat, type Etapa } from './datos';
+import { Ficha } from './Ficha';
+import { CHATS, ETAPAS, chatDeConsulta, type Chat } from './datos';
 import { Agentes, Inicio, Interesados, Metricas, Pedidos, Stock, type Vista } from './Vistas';
 
 const MENU: [string, Vista][] = [
@@ -107,10 +107,6 @@ function Bandeja({ chats, setChats, abierto, setAbierto }: PropsBandeja) {
     setTexto('');
   };
 
-  const stock = STOCK[chat.producto] ?? 0;
-  const cuota = valorCuota(chat);
-  const alcanza = chat.puedePagar >= cuota;
-
   return (
     <>
       <section className="lista">
@@ -191,58 +187,7 @@ function Bandeja({ chats, setChats, abierto, setAbierto }: PropsBandeja) {
         </form>
       </section>
 
-      <aside className="ficha">
-        <div className="cabeza">
-          <span className="avatar grande">{iniciales(chat.nombre)}</span>
-          <strong>{chat.nombre}</strong>
-          <small>{chat.telefono}</small>
-        </div>
-
-        <h2>De dónde llegó</h2>
-        <p className="dato">
-          <span className="ic">{chat.anuncio ? 'campaign' : chat.origen === 'Instagram' ? 'photo_camera' : 'language'}</span>
-          {chat.origen}
-          {chat.anuncio && <em>{chat.anuncio}</em>}
-        </p>
-        <p className="dato"><span className="ic">location_on</span>{chat.zona}</p>
-
-        <h2>Qué quiere</h2>
-        <div className="producto">
-          <strong>{chat.producto}</strong>
-          <span className={stock === 0 ? 'stock sin' : stock < 5 ? 'stock poco' : 'stock'}>
-            {stock === 0 ? 'Sin stock' : `${stock} en depósito`}
-          </span>
-          <p>{chat.cuotas} cuotas de {plata(cuota)} · total {plata(chat.precio)}</p>
-        </div>
-
-        <h2>Cuánto puede pagar</h2>
-        <div className={alcanza ? 'pago ok' : 'pago'}>
-          <strong>{plata(chat.puedePagar)} por semana</strong>
-          <p>
-            {alcanza
-              ? 'Le alcanza para el plan que pidió.'
-              : `No le alcanza: ofrecele ${cuotasPara(chat.precio, chat.puedePagar)} cuotas.`}
-          </p>
-        </div>
-
-        <h2>Seguimiento</h2>
-        <label className="campo">
-          Etapa
-          <select value={chat.etapa} onChange={(e) => cambiar({ etapa: e.target.value as Etapa })}>
-            {ETAPAS.map((e) => <option key={e}>{e}</option>)}
-          </select>
-        </label>
-        <label className="campo">
-          Agente
-          <select value={chat.agente} onChange={(e) => cambiar({ agente: e.target.value })}>
-            {AGENTES.map((a) => <option key={a}>{a}</option>)}
-          </select>
-        </label>
-
-        <button className="vender" disabled={stock === 0 || chat.etapa === 'Vendido'} onClick={() => cambiar({ etapa: 'Vendido', entrega: 'Para entregar' })}>
-          <span className="ic">sell</span> {chat.etapa === 'Vendido' ? 'Ya es venta' : 'Pasar a venta'}
-        </button>
-      </aside>
+      <Ficha key={chat.id} chat={chat} cambiar={cambiar} />
     </>
   );
 }

@@ -9,6 +9,8 @@ WhatsApp flotante. Estructura tomada de tiendabuddy.ar, sin urgencias falsas.
 Toda compra va a WhatsApp (número de mentira en `src/productos.ts`).
 Sin base, sin commit, sin repo en GitHub.
 
+**Ficha del cliente** (2026-12-22): a la derecha del chat, pestañas Datos (editables: DNI, dirección, zona, día de cobro, etiquetas), Compras (del sistema de cobranza: cuotas pagadas, atrasadas, cuánto debe; arriba «Buen pagador / Atrasado / Cliente nuevo») y Notas internas.
+
 **Panel de ventas (CRM), demo visual** en `admin.html` (2026-12-21): bandeja
 tipo WhatsApp Business, chat con respuestas rápidas y ficha del cliente
 (origen/anuncio, zona, producto con stock, cuánto puede pagar, etapa, agente,

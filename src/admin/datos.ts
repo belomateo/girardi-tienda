@@ -2,6 +2,8 @@ import type { Consulta } from '../demo';
 // shortcut: todo inventado para la demo visual; después sale de Supabase y de la API de WhatsApp.
 export type Etapa = 'Nuevo' | 'Negociando' | 'Vendido' | 'Perdido';
 export type Entrega = 'Para entregar' | 'En camino' | 'Entregado';
+export type Compra = { producto: string; fecha: string; cuotas: number; pagadas: number; valor: number; atrasadas: number };
+export type Nota = { autor: string; fecha: string; texto: string };
 export type Mensaje = { de: 'cliente' | 'agente'; texto: string; hora: string };
 export type Chat = {
   id: number;
@@ -18,9 +20,17 @@ export type Chat = {
   agente: string;
   sinLeer: number;
   entrega?: Entrega; // sólo los vendidos
+  // La ficha del cliente
+  dni?: string;
+  direccion?: string;
+  diaCobro?: string;
+  etiquetas?: string[];
+  compras?: Compra[]; // en serio salen del sistema de cobranza de Girardi
+  notas?: Nota[];
   mensajes: Mensaje[];
 };
 
+export const DIAS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
 export const AGENTES = ['Malena', 'Lucas', 'Sin asignar'];
 export const ETAPAS: Etapa[] = ['Nuevo', 'Negociando', 'Vendido', 'Perdido'];
 export const ENTREGAS: Entrega[] = ['Para entregar', 'En camino', 'Entregado'];
@@ -37,7 +47,7 @@ export const STOCK: Record<string, number> = {
 const pedido = (p: string, c: number, cuota: string, total: string) =>
   `Hola Girardi! Quiero comprar: ${p}, en ${c} cuotas semanales de ${cuota} (total ${total}). Me dicen si llega a mi zona?`;
 
-export const CHATS: Chat[] = [
+const BASE: Chat[] = [
   {
     id: 1, nombre: 'Rocío Fernández', telefono: '+54 9 11 5555-0101', zona: 'Merlo centro',
     origen: 'Anuncio de Meta', anuncio: 'Colchón · Navidad', producto: 'Colchón 2 plazas',
@@ -124,4 +134,36 @@ export function chatDeConsulta(c: Consulta): Chat {
     etapa: 'Nuevo', agente: 'Sin asignar', sinLeer: 1,
     mensajes: [{ de: 'cliente', texto: c.texto, hora: c.hora }],
   };
+}
+
+// shortcut: fichas inventadas para la demo.
+const FICHAS: Record<number, Partial<Chat>> = {
+  1: { etiquetas: ['Primera compra'], notas: [{ autor: 'Sistema', fecha: 'Hoy', texto: 'Llegó del anuncio «Colchón · Navidad».' }] },
+  2: {
+    dni: '28.456.120', direccion: 'Av. Rivadavia 2140', diaCobro: 'Sábado', etiquetas: ['Cliente', 'Recomienda'],
+    compras: [{ producto: 'Juego de sábanas', fecha: 'Mar 2026', cuotas: 6, pagadas: 6, valor: 6000, atrasadas: 0 }],
+    notas: [{ autor: 'Malena', fecha: 'Hoy 09:32', texto: 'Quiere pagar 8 mil por semana. Ofrecerle 12 cuotas.' }],
+  },
+  3: {
+    dni: '17.902.334', direccion: 'Calle 9 de Julio 455', diaCobro: 'Jueves', etiquetas: ['Cliente'],
+    compras: [
+      { producto: 'Juego de ollas', fecha: 'Dic 2026', cuotas: 12, pagadas: 1, valor: 10000, atrasadas: 0 },
+      { producto: 'Ventilador de pie', fecha: 'Ene 2026', cuotas: 10, pagadas: 10, valor: 8000, atrasadas: 0 },
+    ],
+  },
+  4: {
+    dni: '35.118.907', direccion: 'Pasaje Los Aromos 12', diaCobro: 'Lunes', etiquetas: ['Cliente'],
+    compras: [{ producto: 'Acolchado', fecha: 'Sep 2026', cuotas: 8, pagadas: 4, valor: 9000, atrasadas: 2 }],
+    notas: [{ autor: 'Lucas', fecha: 'Ayer', texto: 'Debe 2 cuotas del acolchado. Antes de venderle, que se ponga al día.' }],
+  },
+  6: { dni: '30.551.876', direccion: 'Belgrano 980', diaCobro: 'Martes', etiquetas: ['Cliente'] },
+  7: { dni: '22.340.115', direccion: 'Sarmiento 77', diaCobro: 'Viernes', etiquetas: ['Cliente'] },
+};
+
+export const CHATS: Chat[] = BASE.map((c) => ({ ...c, ...FICHAS[c.id] }));
+
+// Cómo viene pagando, según sus compras anteriores.
+export function comoPaga(compras: Compra[] = []): 'Atrasado' | 'Buen pagador' | 'Cliente nuevo' {
+  if (compras.some((c) => c.atrasadas > 0)) return 'Atrasado';
+  return compras.length ? 'Buen pagador' : 'Cliente nuevo';
 }
