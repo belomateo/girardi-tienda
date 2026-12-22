@@ -4,7 +4,16 @@ export type Etapa = 'Nuevo' | 'Negociando' | 'Vendido' | 'Perdido';
 export type Entrega = 'Para entregar' | 'En camino' | 'Entregado';
 export type Compra = { producto: string; fecha: string; cuotas: number; pagadas: number; valor: number; atrasadas: number };
 export type Nota = { autor: string; fecha: string; texto: string };
-export type Mensaje = { de: 'cliente' | 'agente'; texto: string; hora: string };
+export type Mensaje = {
+  de: 'cliente' | 'agente';
+  texto: string;
+  hora: string;
+  id?: number;
+  tipo?: 'foto' | 'audio' | 'plantilla' | 'auto'; // sin tipo: texto común
+  foto?: string; // nombre de la foto en public/productos
+  duracion?: string; // audios, «0:12»
+  estado?: 'enviado' | 'entregado' | 'leido'; // los tildes de lo que manda Girardi
+};
 export type Chat = {
   id: number;
   nombre: string;
@@ -19,6 +28,8 @@ export type Chat = {
   etapa: Etapa;
   agente: string;
   sinLeer: number;
+  escribiendo?: boolean;
+  ultimoCliente?: number; // cuándo escribió el cliente por última vez (ms): abre la ventana de 24 h
   entrega?: Entrega; // sólo los vendidos
   // La ficha del cliente
   dni?: string;
@@ -55,6 +66,7 @@ const BASE: Chat[] = [
     mensajes: [
       { de: 'cliente', texto: pedido('Colchón 2 plazas', 12, '$ 15.000', '$ 180.000'), hora: '10:41' },
       { de: 'cliente', texto: 'Vivo cerca de la estación', hora: '10:42' },
+      { de: 'cliente', texto: 'Audio', hora: '10:43', tipo: 'audio', duracion: '0:12' },
     ],
   },
   {
@@ -83,7 +95,7 @@ const BASE: Chat[] = [
     precio: 60000, cuotas: 8, puedePagar: 7500, etapa: 'Negociando', agente: 'Malena', sinLeer: 1,
     mensajes: [
       { de: 'cliente', texto: pedido('Licuadora', 8, '$ 7.500', '$ 60.000'), hora: '08:02' },
-      { de: 'cliente', texto: '¿Tienen en color rojo?', hora: '08:03' },
+      { de: 'cliente', texto: '¿Tienen en color rojo?', hora: '08:03', tipo: 'foto', foto: 'licuadora' },
     ],
   },
   {
@@ -131,7 +143,7 @@ export function chatDeConsulta(c: Consulta): Chat {
     id: c.id, nombre: `Cliente web #${c.id - 1000}`, telefono: '+54 9 11 5555-9' + String(c.id).slice(-3),
     zona: 'A confirmar', origen: c.ref ? 'Anuncio de Meta' : 'Página web', anuncio: c.ref ?? undefined,
     producto: c.producto, precio: c.precio, cuotas: c.cuotas, puedePagar: Math.ceil(c.precio / c.cuotas),
-    etapa: 'Nuevo', agente: 'Sin asignar', sinLeer: 1,
+    etapa: 'Nuevo', agente: 'Sin asignar', sinLeer: 1, ultimoCliente: Date.now(),
     mensajes: [{ de: 'cliente', texto: c.texto, hora: c.hora }],
   };
 }
@@ -160,7 +172,16 @@ const FICHAS: Record<number, Partial<Chat>> = {
   7: { dni: '22.340.115', direccion: 'Sarmiento 77', diaCobro: 'Viernes', etiquetas: ['Cliente'] },
 };
 
-export const CHATS: Chat[] = BASE.map((c) => ({ ...c, ...FICHAS[c.id] }));
+// Cuánto hace que escribió el cliente, según la hora del último mensaje de ejemplo.
+const HORA = 3600_000;
+const haceCuanto = (hora: string) => (/^\d/.test(hora) ? 2 * HORA : hora === 'Ayer' ? 20 * HORA : 72 * HORA);
+const ultimoDelCliente = (c: Chat) => [...c.mensajes].reverse().find((m) => m.de === 'cliente');
+
+export const CHATS: Chat[] = BASE.map((c) => ({
+  ...c,
+  ...FICHAS[c.id],
+  ultimoCliente: Date.now() - haceCuanto(ultimoDelCliente(c)?.hora ?? ''),
+}));
 
 // Cómo viene pagando, según sus compras anteriores.
 export function comoPaga(compras: Compra[] = []): 'Atrasado' | 'Buen pagador' | 'Cliente nuevo' {
